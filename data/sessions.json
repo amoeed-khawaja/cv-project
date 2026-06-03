@@ -1,0 +1,368 @@
+[
+  {
+    "sessionId": "1013c063-2b73-4514-a90f-c8c0a0bd1142",
+    "createdAt": "2026-04-22T18:29:32.022Z",
+    "muscle": "Biceps",
+    "exercise": "Hammer Curl",
+    "weight": 12.5,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 92,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 65,
+        "angleQualityPct": 70,
+        "qualityLabel": "average"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 2,
+      "fullReps": 1,
+      "partialReps": 1,
+      "littleReps": 0,
+      "averageReps": 1,
+      "avgCompletionPct": 82.5,
+      "avgAngleQualityPct": 81
+    }
+  },
+  {
+    "sessionId": "e111759f-d2d1-4d30-a11d-725e842e7bed",
+    "createdAt": "2026-04-22T18:34:55.902Z",
+    "muscle": "Biceps",
+    "exercise": "Hammer Curl",
+    "weight": 5,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 95.36,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 97.34,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 99.5,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 4,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 5,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 6,
+        "completionPct": 96.37,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 7,
+        "completionPct": 98.78,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 7,
+      "fullReps": 7,
+      "partialReps": 0,
+      "littleReps": 0,
+      "averageReps": 0,
+      "avgCompletionPct": 98.19,
+      "avgAngleQualityPct": 100
+    }
+  },
+  {
+    "sessionId": "c4a14753-9eba-4e37-99c0-5e41c93a0d93",
+    "createdAt": "2026-05-15T09:15:39.616Z",
+    "muscle": "Biceps",
+    "exercise": "Hammer Curl",
+    "weight": 5,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 99.69,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 4,
+        "completionPct": 97.86,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 5,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 6,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 7,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 7,
+      "fullReps": 7,
+      "partialReps": 0,
+      "littleReps": 0,
+      "averageReps": 0,
+      "avgCompletionPct": 99.65,
+      "avgAngleQualityPct": 100
+    }
+  },
+  {
+    "sessionId": "30b4521a-db82-4270-b89e-d4c54b97798d",
+    "createdAt": "2026-06-02T20:21:49.070Z",
+    "muscle": "Shoulder",
+    "exercise": "Shoulder Press",
+    "weight": 10,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 96.8,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 100,
+        "angleQualityPct": 99.71,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 99.8,
+        "angleQualityPct": 99.57,
+        "qualityLabel": "full"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 3,
+      "fullReps": 3,
+      "partialReps": 0,
+      "littleReps": 0,
+      "averageReps": 0,
+      "avgCompletionPct": 99.93,
+      "avgAngleQualityPct": 98.69
+    }
+  },
+  {
+    "sessionId": "d513944f-43eb-48ee-903d-7d829eece539",
+    "createdAt": "2026-06-02T20:21:59.938Z",
+    "muscle": "Shoulder",
+    "exercise": "Shoulder Press",
+    "weight": 10,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 96.8,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 100,
+        "angleQualityPct": 99.71,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 99.8,
+        "angleQualityPct": 99.57,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 4,
+        "completionPct": 100,
+        "angleQualityPct": 98.93,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 5,
+        "completionPct": 89.92,
+        "angleQualityPct": 99.27,
+        "qualityLabel": "average"
+      },
+      {
+        "repNumber": 6,
+        "completionPct": 100,
+        "angleQualityPct": 99.32,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 7,
+        "completionPct": 86.8,
+        "angleQualityPct": 99.84,
+        "qualityLabel": "average"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 7,
+      "fullReps": 5,
+      "partialReps": 2,
+      "littleReps": 0,
+      "averageReps": 2,
+      "avgCompletionPct": 96.65,
+      "avgAngleQualityPct": 99.06
+    }
+  },
+  {
+    "sessionId": "97311d98-48d2-4de3-8fe3-a6fb32686da1",
+    "createdAt": "2026-06-02T20:27:35.668Z",
+    "muscle": "Biceps",
+    "exercise": "Hammer Curl",
+    "weight": 10,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 99.03,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 97.58,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 95.29,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 3,
+      "fullReps": 3,
+      "partialReps": 0,
+      "littleReps": 0,
+      "averageReps": 0,
+      "avgCompletionPct": 97.3,
+      "avgAngleQualityPct": 100
+    }
+  },
+  {
+    "sessionId": "f478ae6c-e5c4-4bd4-b7e1-daf55f6168ef",
+    "createdAt": "2026-06-02T20:35:19.583Z",
+    "muscle": "Biceps",
+    "exercise": "Hammer Curl",
+    "weight": 10,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 97.35,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 4,
+        "completionPct": 99.97,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 5,
+        "completionPct": 100,
+        "angleQualityPct": 100,
+        "qualityLabel": "full"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 5,
+      "fullReps": 5,
+      "partialReps": 0,
+      "littleReps": 0,
+      "averageReps": 0,
+      "avgCompletionPct": 99.46,
+      "avgAngleQualityPct": 100
+    }
+  },
+  {
+    "sessionId": "1e9e1f87-2732-48ac-8496-1c2cda9a8276",
+    "createdAt": "2026-06-02T20:37:56.378Z",
+    "muscle": "Shoulder",
+    "exercise": "Shoulder Press",
+    "weight": 5,
+    "reps": [
+      {
+        "repNumber": 1,
+        "completionPct": 100,
+        "angleQualityPct": 95.42,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 2,
+        "completionPct": 97.16,
+        "angleQualityPct": 99.94,
+        "qualityLabel": "full"
+      },
+      {
+        "repNumber": 3,
+        "completionPct": 90,
+        "angleQualityPct": 99.47,
+        "qualityLabel": "average"
+      }
+    ],
+    "verifiedSummary": {
+      "totalReps": 3,
+      "fullReps": 2,
+      "partialReps": 1,
+      "littleReps": 0,
+      "averageReps": 1,
+      "avgCompletionPct": 95.72,
+      "avgAngleQualityPct": 98.28
+    }
+  }
+]

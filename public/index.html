@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym Rep Counter</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.2/p5.min.js"></script>
+    <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h1>Gym Rep Counter</h1>
+        <p class="muted" id="status">Loading model...</p>
+
+        <label for="muscleSelect">Muscle</label>
+        <select id="muscleSelect">
+          <option value="Biceps">Biceps</option>
+          <option value="Shoulder">Shoulder</option>
+          <option value="Chest">Chest</option>
+          <option value="Legs">Legs</option>
+        </select>
+
+        <label for="exerciseSelect">Exercise</label>
+        <select id="exerciseSelect">
+          <option value="Hammer Curl" data-muscle="Biceps">Hammer Curl</option>
+          <option value="Shoulder Press" data-muscle="Shoulder">Shoulder Press</option>
+          <option value="Pushups" data-muscle="Chest">Pushups</option>
+          <option value="Squats" data-muscle="Legs">Squats</option>
+        </select>
+        <p class="muted exercise-hint" id="exerciseHint"></p>
+
+        <label for="weightInput">Weight (added load)</label>
+        <input id="weightInput" type="number" min="0" step="0.5" placeholder="0 = bodyweight for squats" />
+
+        <button id="completeBtn" type="button">Exercise Completed</button>
+        <div id="submitStatus" class="muted"></div>
+      </aside>
+
+      <main class="camera-panel">
+        <div class="camera-stage">
+          <div class="camera-main">
+            <div class="hud">
+              <div>Reps: <span id="repCount">0</span></div>
+              <div>Live: <span id="currentCompletion">0</span>%</div>
+            </div>
+            <div id="canvasWrap"></div>
+          </div>
+          <aside id="repStatsPanel" class="rep-stats-panel"></aside>
+        </div>
+        <section id="impactResults" class="impact-results hidden"></section>
+      </main>
+    </div>
+
+    <script src="./workoutStats.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+GYM REP COUNTER V1 - SYSTEM DOCUMENTATION
+=========================================
+
+1) SYSTEM PURPOSE
+-----------------
+This system tracks a user's hammer curl exercise through webcam body posture tracking.
+It counts reps, estimates rep quality/completion percentage, and stores workout session
+results in a backend service.
+
+
+2) HIGH-LEVEL WORKFLOW
+----------------------
+Step 1: User opens the app in browser.
+Step 2: User selects muscle and exercise (v1 fixed options: Biceps -> Hammer Curl).
+Step 3: User enters weight.
+Step 4: Webcam feed starts and PoseNet keypoints are detected.
+Step 5: Frontend computes movement progression and rep state transitions.
+Step 6: Rep count and current completion percent are shown live.
+Step 7: User clicks "Exercise Completed".
+Step 8: Frontend sends session payload to backend API.
+Step 9: Backend validates payload, recomputes trusted summary, stores session.
+Step 10: Backend returns verified stats; frontend renders final summary.
+
+
+3) FRONTEND BEHAVIOR (HOW IT HAPPENS)
+-------------------------------------
+Main file: public/app.js
+
+3.1 Webcam and Pose Estimation
+- p5.js creates canvas and captures camera input.
+- ml5 PoseNet processes each frame and returns pose keypoints.
+- Keypoints and skeleton lines are drawn on canvas for visual feedback.
+
+3.2 Keypoint Selection
+- System uses shoulder, elbow, wrist, and hip keypoints.
+- A minimum confidence threshold is used to avoid unstable detections.
+- Left and right arms are both evaluated; the arm with better confidence is used.
+
+3.3 Rep Completion Percentage Logic
+- Completion % is based on wrist vertical position relative to torso landmarks:
+  - Near chest zone -> approx 100%
+  - Around belly zone -> approx 65%
+  - Lower/down zone -> near 0%
+- Interpolation is used between zones for smooth percentage values.
+
+3.4 Angle/Form Quality Logic
+- Elbow angle is computed from shoulder-elbow-wrist vectors.
+- Angle is mapped to angle quality percentage.
+- Lower elbow angle at top of curl generally implies better contraction quality.
+
+3.5 Rep Counting (Finite State Machine)
+- States:
+  down -> lifting -> topReached -> lowering -> down
+- Count increment occurs only when the movement completes a full cycle:
+  reaches top and returns down.
+- This prevents accidental double-counting from jitter.
+
+3.6 Per-Rep Data Capture
+- For each completed rep, system stores:
+  - repNumber
+  - completionPct (peak completion for that rep)
+  - angleQualityPct (best angle-quality observed in that rep)
+  - qualityLabel (full / average / little)
+
+3.7 Session Summary on Frontend
+- Frontend computes client summary:
+  - totalReps
+  - fullReps
+  - partialReps
+  - avgCompletionPct
+  - avgAngleQualityPct
+- Payload is sent to backend when user clicks completion button.
+
+
+4) BACKEND BEHAVIOR
+-------------------
+Main files:
+- server.js
+- server/metrics.js
+- server/storage.js
+
+4.1 API Routes
+- GET /api/health
+  Returns a simple health status object.
+
+- POST /api/sessions
+  Accepts session payload and processes it.
+
+4.2 Validation
+- Ensures required fields exist and are valid:
+  - muscle must be Biceps (v1 constraint)
+  - exercise must be Hammer Curl (v1 constraint)
+  - weight must be positive number
+  - reps must be an array
+  - clientSummary must be present
+
+4.3 Verified Metrics Recalculation
+- Backend does not blindly trust frontend summary.
+- It recomputes rep labels and aggregate statistics from reps array.
+- Outputs verifiedSummary:
+  - totalReps
+  - fullReps
+  - partialReps
+  - littleReps
+  - averageReps
+  - avgCompletionPct
+  - avgAngleQualityPct
+
+4.4 Storage
+- Sessions are persisted in data/sessions.json.
+- Each session receives:
+  - sessionId (UUID)
+  - createdAt timestamp
+  - workout metadata
+  - rep breakdown
+  - verified summary
+
+
+5) FEATURES USED IN V1
+----------------------
+- Live webcam preview and pose overlay.
+- Side-panel controls (muscle, exercise, weight).
+- Real-time rep counter.
+- Real-time completion percentage display.
+- Completion thresholds (chest/belly/down model).
+- Rep quality classification:
+  - full (>=95%)
+  - average (>=65% and <95%)
+  - little (<65%)
+- Backend API save + verified analytics response.
+- Workout summary panel after session submission.
+
+
+6) LIBRARIES / APIS AND WHY THEY ARE USED
+-----------------------------------------
+1. p5.js
+   - Purpose: Canvas rendering and webcam integration in frontend.
+   - Usage: createCanvas, createCapture, draw loop, visual overlays.
+
+2. ml5.js (PoseNet)
+   - Purpose: Body posture tracking/keypoint detection.
+   - Usage: poseNet model loading and pose event stream.
+
+3. Express
+   - Purpose: Backend HTTP server and API routing.
+   - Usage: static file hosting, JSON body parsing, API endpoints.
+
+4. Node.js built-in modules
+   - fs/promises:
+     Purpose: asynchronous read/write of sessions JSON file.
+   - path:
+     Purpose: robust file path handling.
+   - crypto.randomUUID:
+     Purpose: unique session ID generation.
+
+5. Browser Fetch API
+   - Purpose: frontend-to-backend POST request for session submission.
+
+
+7) DATA CONTRACT
+----------------
+Frontend -> Backend payload:
+- muscle: string
+- exercise: string
+- weight: number
+- reps: array of rep objects
+- clientSummary: summary object
+
+Backend -> Frontend response:
+- message
+- sessionId
+- createdAt
+- verifiedSummary
+- repBreakdown
+
+
+8) CURRENT LIMITATIONS
+----------------------
+- Only one muscle/exercise path is enabled (Biceps/Hammer Curl).
+- Single-camera angle assumptions may affect accuracy in poor framing.
+- PoseNet confidence and lighting can influence keypoint stability.
+- No user authentication in v1.
+- JSON file persistence is suitable for local/prototype use only.
+
+
+9) EXTENSION PATH
+-----------------
+- Add multi-exercise configuration table (thresholds per exercise).
+- Add exercise target reps and "reps left to target" metric.
+- Add side selection lock (left/right arm) and camera mirroring control.
+- Add confidence smoothing and temporal filters for noisy frames.
+- Move storage to a database for production scale.
+- Add user profiles and historical progress charts.
+
+
+10) RUNNING THE SYSTEM
+----------------------
+From project root:
+1. npm install
+2. npm start
+3. Open http://localhost:3000
+
