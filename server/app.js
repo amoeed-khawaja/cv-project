@@ -5,12 +5,14 @@ const { computeSessionStats, ALLOWED_SESSIONS } = require("./sessionStats");
 const { readSessions, writeSessions, createSessionRecord } = require("./storage");
 
 const app = express();
+const publicDir = path.join(__dirname, "..", "public");
 
 app.use(express.json({ limit: "1mb" }));
+app.use(express.static(publicDir));
 
-if (!process.env.VERCEL) {
-  app.use(express.static(path.join(__dirname, "..", "public")));
-}
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(publicDir, "index.html"));
+});
 
 function validateSessionPayload(payload) {
   const errors = [];

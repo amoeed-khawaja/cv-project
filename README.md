@@ -93,28 +93,40 @@ Example payload:
 
 ## Deploy to Vercel
 
-This project is configured for [Vercel](https://vercel.com) with:
+No extra build step. Vercel reads `vercel.json` and runs `npm install` automatically.
 
-- **Static frontend** — served from `public/`
-- **API** — Express app at `api/index.js` (rewrites `/api/*`)
+### First-time setup (dashboard)
 
-### Quick deploy
+1. Push the repo to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new) and import `cv-project`.
+3. Leave these **empty** (important — wrong values cause `Cannot GET /`):
+   - **Build Command**
+   - **Output Directory**
+   - **Root Directory** (unless the app lives in a subfolder)
+4. **Framework Preset:** Other
+5. Click **Deploy**
 
-1. Push the repo to GitHub (or GitLab / Bitbucket).
-2. Import the project in the [Vercel dashboard](https://vercel.com/new).
-3. Use these settings (auto-detected from `vercel.json`):
-   - **Framework Preset:** Other
-   - **Build Command:** (leave empty)
-   - **Output Directory:** (leave empty)
-   - **Install Command:** `npm install`
-4. Deploy.
-
-Or from the CLI:
+### First-time setup (CLI)
 
 ```bash
-npm i -g vercel
-vercel
+npm install
+npx vercel
 ```
+
+Follow prompts, then for production:
+
+```bash
+npx vercel --prod
+```
+
+### How routing works
+
+| Path | Handler |
+|------|---------|
+| `/`, `/index.html`, `/app.js`, `/styles.css`, … | Static files from `public/` |
+| `/api/health`, `/api/sessions` | Serverless `api/index.js` |
+
+`vercel.json` uses `filesystem` first, then falls back to `index.html` for client routes.
 
 ### Local vs Vercel
 

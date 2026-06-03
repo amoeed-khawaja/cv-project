@@ -2,17 +2,23 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background: linear-gradient(145deg, #0b1220 0%, #0f172a 45%, #111827 100%);
   color: #e2e8f0;
+  overflow-x: hidden;
 }
 
 .app {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: minmax(260px, 300px) 1fr;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .sidebar {
@@ -26,7 +32,7 @@ body {
 
 .sidebar h1 {
   margin: 0 0 8px;
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 4vw, 1.35rem);
   letter-spacing: -0.02em;
 }
 
@@ -38,6 +44,7 @@ body {
 .exercise-hint {
   margin: 0;
   line-height: 1.45;
+  font-size: 0.85rem;
 }
 
 label {
@@ -54,7 +61,9 @@ button {
   border: 1px solid #334155;
   background: #0f172a;
   color: #e2e8f0;
-  padding: 10px 12px;
+  padding: 12px;
+  font-size: 16px;
+  min-height: 44px;
 }
 
 button {
@@ -64,6 +73,7 @@ button {
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
 }
 
 button:hover {
@@ -71,50 +81,69 @@ button:hover {
   box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
 }
 
+button:active {
+  transform: translateY(0);
+}
+
 .camera-panel {
-  padding: 20px 24px 24px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .camera-stage {
   display: flex;
   gap: 16px;
   align-items: flex-start;
+  flex-wrap: wrap;
 }
 
 .camera-main {
   position: relative;
-  flex-shrink: 0;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.hud {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 10;
-  display: flex;
-  gap: 14px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(6px);
-  border: 1px solid #334155;
-  border-radius: 10px;
-  padding: 8px 14px;
+#canvasWrap {
+  width: 100%;
+  line-height: 0;
 }
 
 #canvasWrap canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
   border-radius: 12px;
   border: 1px solid #334155;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
+.hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-weight: 600;
+  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
 .rep-stats-panel {
-  flex: 1;
-  min-width: 220px;
-  max-width: 280px;
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
   background: linear-gradient(180deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
   border: 1px solid #334155;
   border-radius: 14px;
@@ -159,6 +188,7 @@ button:hover {
   flex-direction: column;
   gap: 2px;
   flex: 1;
+  min-width: 0;
 }
 
 .stat-label {
@@ -169,7 +199,7 @@ button:hover {
 }
 
 .stat-value {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 4vw, 1.2rem);
   font-weight: 700;
 }
 
@@ -215,7 +245,9 @@ button:hover {
   background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(15, 23, 42, 0.98));
   border: 1px solid #334155;
   border-radius: 14px;
-  padding: 18px 20px;
+  padding: 16px;
+  width: 100%;
+  min-width: 0;
 }
 
 .impact-header {
@@ -224,7 +256,7 @@ button:hover {
 
 .impact-header h2 {
   margin: 0 0 4px;
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 4vw, 1.2rem);
   font-weight: 700;
 }
 
@@ -250,48 +282,45 @@ button:hover {
 
 .impact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
 }
 
 .impact-card {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: flex-start;
-  padding: 14px;
+  padding: 12px;
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid #334155;
   border-radius: 12px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.impact-card:hover {
-  border-color: #475569;
-  transform: translateY(-2px);
 }
 
 .impact-icon {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .impact-body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .impact-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #94a3b8;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .impact-value {
-  font-size: 1.35rem;
+  font-size: clamp(1rem, 4vw, 1.25rem);
   font-weight: 700;
   color: #f1f5f9;
+  word-break: break-word;
 }
 
 .impact-value small {
@@ -302,7 +331,7 @@ button:hover {
 }
 
 .impact-sub {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: #64748b;
 }
 
@@ -315,13 +344,71 @@ button:hover {
   display: none;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #1f2937;
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .sidebar h1 {
+    margin-bottom: 4px;
+  }
+
+  .camera-panel {
+    padding: 12px;
+  }
+
   .camera-stage {
     flex-direction: column;
   }
 
-  .rep-stats-panel {
-    max-width: none;
+  .camera-main {
     width: 100%;
+    flex: none;
+  }
+
+  .rep-stats-panel {
+    width: 100%;
+    flex: none;
+  }
+
+  .hud {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 12px;
+  }
+
+  .impact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rep-stat-row {
+    padding: 8px 0;
+  }
+
+  .stat-icon {
+    font-size: 1.1rem;
+    width: 28px;
+  }
+}
+
+@media (max-width: 360px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
   }
 }

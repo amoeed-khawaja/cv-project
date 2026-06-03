@@ -192,17 +192,36 @@ function updateExerciseHint() {
   elements.exerciseHint.textContent = EXERCISE_HINTS[exercise] || "";
 }
 
+function getCanvasSize() {
+  const wrap = document.getElementById("canvasWrap");
+  const panel = wrap?.closest(".camera-main");
+  const maxWidth = panel ? panel.clientWidth - 4 : window.innerWidth - 32;
+  const w = Math.min(Math.max(maxWidth, 280), 640);
+  const h = Math.round(w * 0.75);
+  return { w, h: Math.max(h, 210) };
+}
+
 function setup() {
-  const canvas = createCanvas(640, 480);
+  const { w, h } = getCanvasSize();
+  const canvas = createCanvas(w, h);
   canvas.parent("canvasWrap");
   video = createCapture(VIDEO);
-  video.size(width, height);
+  video.size(w, h);
 
   poseNet = ml5.poseNet(video, modelReady);
   poseNet.on("pose", (results) => {
     poses = results;
   });
   video.hide();
+}
+
+function windowResized() {
+  if (!video) {
+    return;
+  }
+  const { w, h } = getCanvasSize();
+  resizeCanvas(w, h);
+  video.size(w, h);
 }
 
 function modelReady() {
